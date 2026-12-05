@@ -14,13 +14,18 @@ async function askTruck() {
   answer.textContent = "";
   statusText.textContent = "Thinking...";
 
+  askButton.disabled = true;
+
   try {
     const response = await fetch(proxyURL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ message: questionBox.value }),
+      body: JSON.stringify({
+        system: "You are the chef of The Snack Feed. Answer in 2 sentences.",
+        message: questionBox.value,
+      }),
     });
 
     const data = await response.json();
@@ -33,10 +38,21 @@ async function askTruck() {
 
     answer.textContent = data.reply;
 
+    askButton.disabled = false;
+
     statusText.textContent = "";
+    
   } catch (error) {
     statusText.textContent = "Can't reach the proxy. Try again in a minute.";
+  } finally {
+    askButton.disabled = false;
   }
 }
 
 askButton.addEventListener("click", askTruck);
+
+questionBox.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    askTruck();
+  }
+});
