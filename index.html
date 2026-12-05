@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ask the Truck</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+  </head>
+  <body class="bg-[#F7F1DF] min-h-screen flex flex-col">
+    <main class="max-w-xl mx-auto p-8 w-full">
+      <h1 class="text-3xl text-[#B22222] font-bold mb-4">Ask The Snack Feed</h1>
+      <p class="text-black mb-6">Got a question? We've got answers.</p>
+
+      <label for="question" class="block text-[#292929] mb-1"
+        >Your question</label
+      >
+      <input
+        id="question"
+        type="text"
+        class="w-full text-slate-950 bg-white border border-gray-300 rounded p-2 mb-2"
+        placeholder="What should I order?"
+      />
+      <button id="ask-btn" class="bg-[#B22222] text-white rounded px-4 py-2">
+        Ask
+      </button>
+
+      <p id="status" class="text-[#292929] font-bold mt-4"></p>
+      <p id="answer" class="text-[#292929] mt-2"></p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
